@@ -1,6 +1,6 @@
 # Linux Baseline Audit
 
-[![CI](https://github.com/brianmurunga/linux-baseline-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/brianmurunga/linux-baseline-audit/actions/workflows/ci.yml)
+[![CI](https://github.com/brianmurunga/linux-baseline-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/brianmurunga/linux-baseline-audit/actions/workflows/tests.yml)
 ![bash](https://img.shields.io/badge/bash-4.4%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
