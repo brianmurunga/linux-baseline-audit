@@ -1,0 +1,22 @@
+[Unit]
+Description=Linux baseline audit with drift detection
+Documentation=https://github.com/brianmurunga/linux-baseline-audit
+# Exit 10/11 (--fail-on matched) or any error marks the unit failed,
+# which triggers the notifier below.
+OnFailure=baseline-audit-notify@%n.service
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Optional overrides (e.g. BA_ARGS="--fast") go in this file; see contrib/systemd/baseline-audit.env
+EnvironmentFile=-/etc/default/baseline-audit
+# $BA_ARGS (unbraced) is split into separate words by systemd; empty = nothing added.
+ExecStart=/usr/local/sbin/baseline_audit.sh --output-dir /var/lib/baseline-audit --compare-latest --fail-on crit,change --keep 60 --quiet $BA_ARGS
+StateDirectory=baseline-audit
+StateDirectoryMode=0700
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+# Deliberately NOT sandboxed (no ProtectSystem/PrivateTmp/ProtectHome):
+# the audit must observe the real system, and sandboxing would change
+# what it sees (e.g. /tmp mount options, home directories, keys).

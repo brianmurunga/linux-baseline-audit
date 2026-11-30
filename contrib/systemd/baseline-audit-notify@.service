@@ -1,0 +1,7 @@
+[Unit]
+Description=Send a notification for failed unit %i
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/baseline-audit
+ExecStart=/usr/local/sbin/baseline-audit-notify.sh %i

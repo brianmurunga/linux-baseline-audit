@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Mock docker: one container published on all interfaces, one on loopback.
+[[ $1 == ps ]] || exit 0
+printf 'db\tpostgres:16\tUp 2 hours\t0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp\n'
+printf 'app\tmyapp:1.2\tUp 2 hours\t127.0.0.1:3000->3000/tcp\n'

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Mock ss: fixed listener table (+ an extra one when MOCK_EXTRA_LISTENER=1).
+if [[ "$*" == *H* ]]; then
+  echo 'tcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=900,fd=3))'
+  echo 'tcp   LISTEN 0      511        127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=901,fd=5))'
+  echo 'tcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:(("nginx",pid=902,fd=7))'
+  [[ ${MOCK_EXTRA_LISTENER:-0} == 1 ]] && \
+  echo 'tcp   LISTEN 0      511          0.0.0.0:6379       0.0.0.0:*    users:(("redis-server",pid=903,fd=6))'
+else
+  echo 'Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process'
+fi
+exit 0
